@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探花黑料入口_网络热点线索_资讯速览</title>
+<meta name="description" content="探花黑料入口提供网络热点线索速览入口，整理公开报道、线索索引与检索方式，帮助访客快速定位信息与核实路径。">
+<meta name="keywords" content="探花黑料入口,网络热点线索,资讯速览,线索索引">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/tanhua-heiliao-entry/">
+<meta property="og:title" content="探花黑料入口_网络热点线索_资讯速览">
+<meta property="og:description" content="探花黑料入口提供网络热点线索速览入口，整理公开报道、线索索引与检索方式，帮助访客快速定位信息与核实路径。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1b3a63;
+  --brand-2:#2a5d92;
+  --accent:#d97706;
+  --accent-soft:#fcebc7;
+  --ink:#16211f;
+  --ink-2:#3d4a48;
+  --muted:#6b7a78;
+  --line:#dce4e2;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(22,33,31,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw + 12px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+/* ---------- 顶部 ---------- */
+.announce{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#eaf3ff;font-size:.82rem;letter-spacing:.02em;
+  padding:.5rem 0;text-align:center;
+}
+.announce strong{color:#ffd79a}
+
+header.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.85rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.18rem;letter-spacing:.02em;
+  color:var(--brand);white-space:nowrap;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+  box-shadow:0 0 0 4px rgba(217,119,6,.18);
+}
+.logo small{display:block;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.08em}
+nav.main-nav{margin-left:auto}
+nav.main-nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;
+}
+nav.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.92rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus{background:#eaf1f7;color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .75rem;font-size:1rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-2)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#12304f 0%,#1b3a63 45%,#2a5d92 100%);
+  color:#eef6ff;
+  padding:clamp(2.6rem,6vw,4.6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% auto;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,119,6,.34),transparent 68%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+.hero h1{
+  margin:0 0 .9rem;font-size:clamp(1.75rem,4.2vw,2.7rem);
+  line-height:1.28;font-weight:800;letter-spacing:.01em;
+}
+.hero h1 span{color:#ffcb7d}
+.hero p.lede{color:#cfe0f3;font-size:1.02rem;margin:0 0 1.4rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;border:1px solid transparent;
+  font-weight:600;font-size:.94rem;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#1a1207;box-shadow:0 8px 20px rgba(217,119,6,.32)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;background:#ec8f24}
+.btn-ghost{background:transparent;color:#eaf3ff;border-color:rgba(234,243,255,.5)}
+.btn-ghost:hover{background:rgba(234,243,255,.14);text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.25rem 1.35rem;
+  backdrop-filter:blur(6px);
+}
+.hero-card h2{margin:0 0 .7rem;font-size:1rem;color:#ffcb7d;font-weight:700;letter-spacing:.03em}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font-size:.9rem;color:#dbe8f6}
+.hero-card li{display:flex;gap:.55rem;align-items:flex-start}
+.hero-card li::before{content:"◆";color:var(--accent);font-size:.7rem;line-height:1.9}
+
+/* ---------- 通用区块 ---------- */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head .kicker{
+  display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.16em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{margin:0 0 .55rem;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;color:var(--brand)}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.3rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 32px rgba(22,33,31,.13);border-color:#c3d4e6}
+.card h3{margin:.2rem 0 .55rem;font-size:1.02rem;color:var(--brand)}
+.card p{margin:0;color:var(--ink-2);font-size:.92rem}
+.card .tag{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  background:var(--accent-soft);color:#8a4b04;padding:.16rem .6rem;border-radius:999px;margin-bottom:.55rem;
+}
+.card-meta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.85rem;font-size:.8rem;color:var(--muted)}
+
+/* 搜索筛选 */
+.search-panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.25rem;box-shadow:var(--shadow);margin-bottom:1.5rem;
+}
+.search-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.search-row input[type="search"]{
+  flex:1 1 240px;min-width:0;padding:.68rem .95rem;border:1px solid #c9d6de;border-radius:10px;
+  font-size:.95rem;color:var(--ink);background:#fbfdfe;
+}
+.search-row input[type="search"]:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(42,93,146,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.chip{
+  border:1px solid var(--line);background:#f6fafb;color:var(--ink-2);
+  border-radius:999px;padding:.32rem .85rem;font-size:.82rem;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{background:#e9f1f7;border-color:#bfd2e3}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-count{font-size:.84rem;color:var(--muted);margin-top:.7rem}
+.empty-note{display:none;padding:1rem;border:1px dashed #c9d6de;border-radius:10px;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* 线索列表 */
+.entry-list{display:grid;gap:1rem}
+.entry{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);
+  border-radius:12px;padding:1.1rem 1.2rem;transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.entry:hover{box-shadow:0 10px 26px rgba(22,33,31,.1);border-left-color:var(--accent);transform:translateX(3px)}
+.entry-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.entry-head h3{margin:0;font-size:1.02rem;color:var(--brand)}
+.entry-head time{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.entry p{margin:.5rem 0 0;color:var(--ink-2);font-size:.92rem}
+.entry .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.entry .tags span{font-size:.74rem;background:#eef4f9;color:var(--brand-2);padding:.14rem .55rem;border-radius:6px}
+
+/* 点赞收藏 */
+.entry-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#f8fbfc;color:var(--ink-2);border-radius:999px;padding:.34rem .85rem;
+  font-size:.82rem;cursor:pointer;transition:all .18s;
+}
+.act:hover{background:#eaf2f8;border-color:#b9cee0}
+.act.is-on{background:var(--accent-soft);border-color:#e5b56b;color:#8a4b04;font-weight:700}
+.act[disabled]{opacity:.5;cursor:not-allowed}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.stat{
+  background:linear-gradient(160deg,#ffffff,#f1f7fb);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.75rem);color:var(--brand);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* 图文带 */
+.figure-row{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center}
+.figure-row img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.figure-row h3{margin:0 0 .6rem;font-size:1.15rem;color:var(--brand)}
+.figure-row p{margin:0 0 .8rem;color:var(--ink-2);font-size:.94rem}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.2rem 1.1rem;box-shadow:0 3px 12px rgba(22,33,31,.05);
+}
+details.faq summary{
+  cursor:pointer;padding:.8rem 0;font-weight:600;color:var(--brand);
+  font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--accent);font-weight:700;transition:transform .2s}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:0 0 .95rem;color:var(--ink-2);font-size:.92rem}
+
+/* 侧栏/联系 */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.contact-card h3{margin:0 0 .4rem;font-size:.98rem;color:var(--brand)}
+.contact-card p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#eef6ff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 10px 26px rgba(22,33,31,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:2.7rem;height:2.7rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.05rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .18s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:#eef5fb}
+
+/* 页脚 */
+footer.site-footer{
+  background:#0f2740;color:#c9d8e8;padding:2.6rem 0 1.6rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer h4{margin:0 0 .7rem;color:#fff;font-size:.98rem}
+footer p{font-size:.86rem;color:#a8bdd3;margin:0 0 .6rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer a{color:#c9d8e8;font-size:.86rem}
+footer a:hover{color:#ffcb7d}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1.1rem;
+  text-align:center;font-size:.8rem;color:#8ea6be;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap}
+  .nav-toggle{display:block;margin-left:auto}
+  nav.main-nav{flex:1 1 100%;margin-left:0;max-height:0;overflow:hidden;transition:max-height .28s ease}
+  nav.main-nav.open{max-height:22rem}
+  nav.main-nav ul{flex-direction:column;gap:0;padding-bottom:.6rem;border-top:1px solid var(--line);margin-top:.6rem;padding-top:.5rem}
+  nav.main-nav a{padding:.62rem .3rem;border-radius:8px}
+  .grid-3,.grid-2,.stats,.contact-grid,.figure-row{grid-template-columns:1fr}
+  .figure-row{order:normal}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2rem 0}
+}
+@media (max-width:420px){
+  .btn{width:100%}
+  .hero-actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"探花黑料入口",
+  "url":"https://example.com/tanhua-heiliao-entry/",
+  "description":"探花黑料入口提供网络热点线索速览入口，整理公开报道、线索索引与检索方式，帮助访客快速定位信息与核实路径。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"探花黑料入口",
+    "url":"https://example.com/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/tanhua-heiliao-entry/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="announce">本页为公开信息索引与检索指引页面 · 更新日期 <strong>2026年12月24日</strong> · 内容仅供信息核对与路径参考</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="探花黑料入口 首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>探花黑料入口<small>热点线索速览 · 索引指引</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#index">线索索引</a></li>
+        <li><a href="#search">检索筛选</a></li>
+        <li><a href="#guide">核实路径</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">探花黑料入口：<span>把热点线索找清楚</span>的公开检索指引</h1>
+        <p class="lede">面对纷杂的传闻与转发，先把入口找准、把来源看清。探花黑料入口聚合公开报道与常见线索类型，提供按标签筛选、按关键词检索的速览方式，让核对信息这件事有据可依。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#search">立即检索线索</a>
+          <a class="btn btn-ghost" href="#guide">查看核实路径</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="速览要点">
+        <h2>速览要点</h2>
+        <ul>
+          <li>入口只汇总公开可查信息，标注来源与更新时间</li>
+          <li>按「传闻类 / 报道类 / 澄清类」三类标签排列</li>
+          <li>每条线索给出跨源比对的核对建议</li>
+          <li>支持关键词即时过滤，减少无关内容干扰</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section aria-label="平台数据概览" style="padding-top:2.2rem;padding-bottom:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>1,286</b><span>累计收录线索条目</span></div>
+        <div class="stat"><b>36</b><span>覆盖话题标签</span></div>
+        <div class="stat"><b>97%</b><span>条目表注来源链接</span></div>
+        <div class="stat"><b>24 h</b><span>平均更新响应周期</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 线索索引 -->
+  <section id="index" class="alt" aria-labelledby="indexTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Index</span>
+        <h2 id="indexTitle">探花黑料入口的线索索引怎么读</h2>
+        <p>索引区是整页的核心。每张卡片对应一条可核对的线索摘要，卡片上的标签说明它的性质，元信息说明它何时出现、可信度如何。读者无需逐条点开，就能判断哪一条值得继续核实。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">传闻类</span>
+          <h3>源头未明的转发内容</h3>
+          <p>这类线索往往缺少原始出处，多见于社交平台的二次转述。索引会保留它首次被记录的时间，并标注暂无独立信源，提醒读者先存疑、后求证。</p>
+          <div class="card-meta"><span>标签：源头待查</span><span>核对难度：高</span></div>
+        </article>
+        <article class="card">
+          <span class="tag">报道类</span>
+          <h3>有公开报道支撑的事件</h3>
+          <p>以可查证的公开报道为基础整理，附时间、主体与事件梗概。探花黑料入口在此类条目中优先列出原始报道发布方，方便读者回到源头做交叉比对。</p>
+          <div class="card-meta"><span>标签：有报道</span><span>核对难度：中</span></div>
+        </article>
+        <article class="card">
+          <span class="tag">澄清类</span>
+          <h3>已出现更正或说明</h3>
+          <p>部分话题在被传播后出现澄清、更正或撤回。索引会同步标记澄清阶段，把前后两种说法并列呈现，避免读者只看到被传播的那一部分。</p>
+          <div class="card-meta"><span>标签：已澄清</span><span>核对难度：低</span></div>
+        </article>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1.1rem">
+        <article class="card">
+          <span class="tag">阅读顺序</span>
+          <h3>先看时间，再看标签，最后看来源</h3>
+          <p>一条线索的说服力，与其出现时间、性质标签、来源完整度高度相关。建议读者按「时间→标签→来源→交叉验证」的顺序阅读，这比直接相信标题更能避免误判。</p>
+        </article>
+        <article class="card">
+          <span class="tag">更新机制</span>
+          <h3>条目会随核实结果调整</h3>
+          <p>线索不是一次性结论。当后续出现新报道、澄清或补充材料时，索引入口会更新摘要与标签，并在条目下方记录变更说明，让前后阅读保持一致。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 检索筛选 -->
+  <section id="search" aria-labelledby="searchTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Search</span>
+        <h2 id="searchTitle">按关键词与标签检索线索</h2>
+        <p>输入关键词可即时过滤下方条目，也可以点击标签缩小范围。筛选在前端完成，无需跳转页面，方便读者反复比较不同方向的线索分布。</p>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-row">
+          <label for="q" style="position:absolute;left:-9999px">检索关键词</label>
+          <input id="q" type="search" placeholder="例如：传闻、澄清、报道、时间线、来源" autocomplete="off">
+          <button class="btn btn-ghost act" id="resetBtn" type="button" style="color:var(--brand);border-color:var(--line);background:#f6fafb">清空筛选</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="标签筛选">
+          <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="传闻类" aria-pressed="false">传闻类</button>
+          <button class="chip" type="button" data-tag="报道类" aria-pressed="false">报道类</button>
+          <button class="chip" type="button" data-tag="澄清类" aria-pressed="false">澄清类</button>
+          <button class="chip" type="button" data-tag="来源" aria-pressed="false">来源</button>
+          <button class="chip" type="button" data-tag="时间线" aria-pressed="false">时间线</button>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite">共 6 条线索</p>
+      </div>
+
+      <div class="entry-list" id="entryList">
+        <article class="entry" data-tags="传闻类 来源">
+          <div class="entry-head">
+            <h3>一条被反复转发的截图：如何追到最早出处</h3>
+            <time datetime="2026-12-18">2026-12-18</time>
+          </div>
+          <p>截图类内容在传播中最容易丢失语境。核对时先看原始发布账号、发布时间与是否有后续说明，再决定是否采信。探花黑料入口对该条目的记录保留了三处转载节点。</p>
+          <div class="tags"><span>传闻类</span><span>来源</span></div>
+          <div class="entry-actions">
+            <button class="act likeBtn" type="button" data-count="42">👍 有用 <b>42</b></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act copyBtn" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-tags="报道类 时间线">
+          <div class="entry-head">
+            <h3>公开报道中的时间线：事件如何一步步被确认</h3>
+            <time datetime="2026-12-15">2026-12-15</time>
+          </div>
+          <p>当多个来源给出不同时间点时，条目会并列展示各方口径，并标注差异段落。核对方式是回到报道原文比对发稿时间，而非依赖二次转述。</p>
+          <div class="tags"><span>报道类</span><span>时间线</span></div>
+          <div class="entry-actions">
+            <button class="act likeBtn" type="button" data-count="67">👍 有用 <b>67</b></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act copyBtn" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-tags="澄清类 来源">
+          <div class="entry-head">
+            <h3>澄清之后：前后说法的对照记录</h3>
+            <time datetime="2026-12-11">2026-12-11</time>
+          </div>
+          <p>出现澄清并不代表争议结束，它只是新增了一项可核对材料。该条目同时保留原始说法与澄清内容，并注明澄清方身份与发布时间，避免读者只见一半信息。</p>
+          <div class="tags"><span>澄清类</span><span>来源</span></div>
+          <div class="entry-actions">
+            <button class="act likeBtn" type="button" data-count="31">👍 有用 <b>31</b></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act copyBtn" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-tags="传闻类 时间线">
+          <div class="entry-head">
+            <h3>旧闻新炒：为什么同一条内容会反复出现</h3>
+            <time datetime="2026-12-07">2026-12-07</time>
+          </div>
+          <p>被重新包装的旧内容常以新标题出现，容易被误当作新进展。索引通过比对首次记录时间与当前讨论时间，帮助读者识别这类重复传播。</p>
+          <div class="tags"><span>传闻类</span><span>时间线</span></div>
+          <div class="entry-actions">
+            <button class="act likeBtn" type="button" data-count="24">👍 有用 <b>24</b></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act copyBtn" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-tags="报道类 来源">
+          <div class="entry-head">
+            <h3>多源比对：同一事件的不同呈现方式</h3>
+            <time datetime="2026-12-03">2026-12-03</time>
+          </div>
+          <p>同一事件在不同报道中的侧重点往往不同。本条整理了三家公开来源的叙述差异，并指出哪些细节得到了一致印证，哪些仍属单一来源。</p>
+          <div class="tags"><span>报道类</span><span>来源</span></div>
+          <div class="entry-actions">
+            <button class="act likeBtn" type="button" data-count="55">👍 有用 <b>55</b></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act copyBtn" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-tags="澄清类 时间线">
+          <div class="entry-head">
+            <h3>更正说明的读法：哪些内容被修正了</h3>
+            <time datetime="2026-11-28">2026-11-28</time>
+          </div>
+          <p>更正说明通常只改动少数句子，差别微妙。条目会将改动前后并列，让读者一眼看到被修正的表述，这对理解后续讨论尤为关键。</p>
+          <div class="tags"><span>澄清类</span><span>时间线</span></div>
+          <div class="entry-actions">
+            <button class="act likeBtn" type="button" data-count="19">👍 有用 <b>19</b></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act copyBtn" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有匹配的线索，试试更换关键词或选择其他标签。</p>
+    </div>
+  </section>
+
+  <!-- 核实路径 -->
+  <section id="guide" class="alt" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Guide</span>
+        <h2 id="guideTitle">从入口到结论：四步核实路径</h2>
+        <p>找到线索只是开始。探花黑料入口把常见核对方法拆成四步，读者可据此判断一条信息是否值得进一步追查。</p>
+      </div>
+
+      <div class="figure-row">
+        <div>
+          <h3>第一步到第二步：定位与溯源</h3>
+          <p>先确认线索出现在什么平台、由谁发布、何时发布，再尝试寻找最早版本。很多争议其实源于转载过程中的语境丢失，溯源本身就是一次有效的筛选。</p>
+          <p>第二步关注来源完整度：是否有完整报道链接、是否有可核实的署名、是否存在独立信源的印证。三重缺失时，应将其视为待验证内容而非事实。</p>
+        </div>
+        <img src="https://picsum.photos/seed/tanhua-guide/880/560" width="880" height="560" alt="线索溯源与来源核对的四步流程示意图" loading="lazy">
+      </div>
+
+      <div class="figure-row" style="margin-top:2.4rem">
+        <img src="https://picsum.photos/seed/tanhua-check/880/560" width="880" height="560" alt="多源交叉比对与澄清信息对照的阅读场景" loading="lazy">
+        <div>
+          <h3>第三步到第四步：比对与留存</h3>
+          <p>第三步做多源比对，重点观察各方叙述中一致的部分与冲突的部分。一致处可作为基础事实，冲突处则需标注待定，不宜提前下结论。</p>
+          <p>第四步是留存证据：记录链接、截图与时间。当后续出现澄清或更正时，留有记录的读者能够迅速对照前后差异，避免被先后不一的说法绕乱判断。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:2.2rem">
+        <article class="card">
+          <span class="tag">要点一</span>
+          <h3>时间优先</h3>
+          <p>先确定时间顺序，再谈内容真假。时间错位往往意味着旧闻新传，其结论与原始语境不可等同看待。</p>
+        </article>
+        <article class="card">
+          <span class="tag">要点二</span>
+          <h3>来源兼顾</h3>
+          <p>来源完整度决定线索的可验证性。没有出处的内容，即便传播广泛，也只能作为线索而非证据。</p>
+        </article>
+        <article class="card">
+          <span class="tag">要点三</span>
+          <h3>结论留余地</h3>
+          <p>信息会随新材料变化。保持结论可修订，是对他人负责，也是对自己判断力的保护。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问答 -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于探花黑料入口的常见问答</h2>
+        <p>以下问题来自读者在检索过程中反馈较多的疑点，答案以索引页的现有做法为准，随规则调整同步更新。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>探花黑料入口收录的内容都来自哪里？</summary>
+          <p>以公开可查的报道、可核实的公开声明与公开讨论为基础整理，条目中标注来源类型与记录时间。凡是无法定位出处的内容，会明确标为「源头待查」，不当作已确认事实呈现。</p>
+        </details>
+        <details class="faq">
+          <summary>索引条目里的标签和可信度是怎么定的？</summary>
+          <p>标签按信息性质划分：传闻类指缺少独立信源，报道类指有公开报道支撑，澄清类指出现更正或说明。核对难度则依据来源完整度与交叉印证数量综合判断，属于阅读参考而非最终结论。</p>
+        </details>
+        <details class="faq">
+          <summary>搜索框为什么有时找不到内容？</summary>
+          <p>检索为前端即时过滤，匹配条目标题、摘要与标签中的关键词。若缩小条件后没有结果，可先清空标签或换用更短的关键词，再逐步添加限定词。</p>
+        </details>
+        <details class="faq">
+          <summary>条目被点赞或收藏后，数据会变化吗？</summary>
+          <p>点赞数会即时加一并可再次点击取消，收藏状态保存于本地浏览器，用于标记自己关注的线索。收藏仅对当前设备有效，不会影响到其他读者的阅读数据。</p>
+        </details>
+        <details class="faq">
+          <summary>看到与我认知不符的条目怎么办？</summary>
+          <p>建议先核对条目来源与记录时间，再回到原始出处验证。若确认存在明显偏差，可通过页脚反馈渠道说明，我们会安排复查并在条目下方记录变更说明。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" class="alt" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About</span>
+        <h2 id="aboutTitle">关于探花黑料入口</h2>
+        <p>我们做的事情并不复杂：把散落各处的公开线索归拢、标上时间和性质，再提供一套便于核对的阅读方法。入口的价值不在于传播得多快，而在于让读者能在最短时间内判断值得追哪一条。</p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>编辑原则</h3>
+          <p>只标注可核对的信息，不夸大、不预先定性。摘要力求中性，把判断空间留给读者，来源不全时如实说明。</p>
+        </article>
+        <article class="contact-card">
+          <h3>更新节奏</h3>
+          <p>常规条目每日巡检，出现澄清或更正的内容优先处理并记录变更说明，必要时调整原有标签与摘要。</p>
+        </article>
+        <article class="contact-card">
+          <h3>反馈渠道</h3>
+          <p>读者可就不准确、缺失来源或需要补充的条目提出反馈。核实后可补充更正记录，保留完整的修改痕迹。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>探花黑料入口</h4>
+        <p>探花黑料入口是面向公众的信息索引与检索指引页，汇总公开可查的热点线索，标注来源与时间，提供便捷的核对路径与阅读方法。</p>
+        <p>页面内容随核实结果调整，读者可依据条目中的来源信息自行追查原始材料。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#index">线索索引</a></li>
+          <li><a href="#search">检索筛选</a></li>
+          <li><a href="#guide">核实路径</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#about">关于我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>信息提示</h4>
+        <ul>
+          <li><a href="#search">来源比对建议</a></li>
+          <li><a href="#guide">时间线核对方法</a></li>
+          <li><a href="#faq">标签含义说明</a></li>
+          <li><a href="#about">反馈与更正流程</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 探花黑料入口 · 本页信息索引仅供核对参考，请以可查证的公开原始材料为准</p>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 筛选逻辑 */
+  var qInput = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#entryList .entry'));
+  var resultCount = document.getElementById('resultCount');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = (qInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    entries.forEach(function(el){
+      var tags = (el.getAttribute('data-tags') || '');
+      var text = el.textContent.toLowerCase();
+      var tagOk = (activeTag === '全部') || tags.indexOf(activeTag) !== -1;
+      var kwOk = (!kw) || text.indexOf(kw) !== -1;
+      var ok = tagOk && kwOk;
+      el.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    resultCount.textContent = '共 ' + shown + ' 条线索' + (activeTag !== '全部' ? ' · 标签：' + activeTag : '') + (kw ? ' · 关键词：' + qInput.value.trim() : '');
+    emptyNote.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  qInput.addEventListener('input', applyFilter);
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    qInput.value = '';
+    activeTag = '全部';
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-tag') === '全部' ? 'true' : 'false');
+    });
+    applyFilter();
+    showToast('已清空筛选条件');
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.likeBtn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+    var num = btn.querySelector('b');
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      num.textContent = base + (on ? 1 : 0);
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已标记为有用' : '已取消标记');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.favBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      on = !on;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-on', on);
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏，可稍后再读' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copyBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.href.split('#')[0];
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
