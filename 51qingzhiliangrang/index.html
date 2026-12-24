@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51轻质量_轻量级品质方案_实时交付质量监控</title>
+<meta name="description" content="51轻质量是面向研发团队的轻量级软件质量平台，提供实时质量监控、自动化度量、缺陷跟踪与交付预警，让每一次上线都更稳更轻。">
+<meta name="keywords" content="51轻质量,轻质量,软件质量平台,质量监控,研发效能">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.51lightquality.example/">
+<meta property="og:title" content="51轻质量_轻量级品质方案_实时交付质量监控">
+<meta property="og:description" content="51轻质量是面向研发团队的轻量级软件质量平台，提供实时质量监控、自动化度量、缺陷跟踪与交付预警。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1d5cff;
+  --brand-2:#0f3fb8;
+  --brand-3:#4f7cff;
+  --ink:#101828;
+  --ink-2:#344054;
+  --ink-3:#667085;
+  --line:#e4e7ec;
+  --bg:#f6f8ff;
+  --bg-card:#ffffff;
+  --accent:#00b2a9;
+  --accent-2:#ffb020;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,24,40,.08);
+  --shadow-lg:0 18px 50px rgba(16,24,40,.14);
+  --maxw:1180px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(var(--maxw),100% - 2.4rem);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:999}
+.skip-link:focus{left:0}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,248,255,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;color:var(--ink);
+  white-space:nowrap;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(29,92,255,.32);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;
+  color:var(--ink);
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:currentColor;position:relative}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;
+  transition:transform .25s ease;
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.site-nav{margin-left:auto}
+.site-nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0}
+.site-nav a{
+  display:block;padding:.5rem .85rem;border-radius:10px;
+  color:var(--ink-2);font-weight:600;font-size:.95rem;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:#eaf0ff;color:var(--brand);text-decoration:none}
+.nav-cta{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff !important;box-shadow:0 8px 18px rgba(29,92,255,.28);
+}
+.nav-cta:hover{filter:brightness(1.06);background:linear-gradient(135deg,var(--brand),var(--brand-2)) !important}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(2.4rem,5vw,4.6rem) 0 clamp(2rem,4vw,3.6rem);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;
+  background:radial-gradient(60% 55% at 22% 18%,rgba(29,92,255,.16),transparent 70%),
+             radial-gradient(50% 50% at 82% 12%,rgba(0,178,169,.16),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;display:grid;gap:clamp(1.6rem,3vw,2.8rem);
+  grid-template-columns:1.08fr .92fr;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .9rem;font-size:.82rem;font-weight:700;color:var(--brand-2);
+  box-shadow:var(--shadow);
+}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,178,169,.18)}
+h1{
+  font-size:clamp(1.85rem,3.4vw,2.9rem);
+  line-height:1.25;margin:.9rem 0 .8rem;letter-spacing:-.5px;
+}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,1.1vw,1.08rem);margin:0 0 1.5rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.4rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 12px 26px rgba(29,92,255,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(29,92,255,.36);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--brand-3);color:var(--brand)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.2rem;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-2);line-height:1.2}
+.hero-stats div span{font-size:.84rem;color:var(--ink-3)}
+.hero-figure{
+  position:relative;border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow-lg);border:1px solid #fff;background:#fff;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{
+  padding:.85rem 1rem;font-size:.86rem;color:var(--ink-3);background:#fff;
+  border-top:1px solid var(--line);
+}
+.badge-float{
+  position:absolute;left:-8px;bottom:56px;background:#fff;border-radius:14px;
+  padding:.6rem .9rem;box-shadow:var(--shadow-lg);font-size:.8rem;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);
+}
+.badge-float b{color:var(--accent)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.4rem,4.5vw,4rem) 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.section-head .tag{
+  font-size:.8rem;font-weight:800;letter-spacing:1.5px;color:var(--brand);
+  text-transform:uppercase;
+}
+h2{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.3;margin:.35rem 0 .6rem}
+.section-head p{color:var(--ink-2);margin:0}
+h3{font-size:1.1rem;margin:0 0 .5rem}
+
+/* feature cards */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#c7d5ff}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:#eaf0ff;color:var(--brand);font-size:1.2rem;margin-bottom:.9rem;font-weight:800;
+}
+.card p{color:var(--ink-2);margin:0;font-size:.94rem}
+.card small{display:block;margin-top:.75rem;color:var(--ink-3)}
+
+/* capability / metrics band */
+.band{background:linear-gradient(135deg,#0f1f4b,#17306e);color:#dfe7ff;border-radius:22px;padding:clamp(1.8rem,3.4vw,3rem);box-shadow:var(--shadow-lg)}
+.band h2{color:#fff}
+.band p{color:#c0cdf5}
+.band .grid-4{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);margin-top:1.8rem}
+.metric{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:1.1rem}
+.metric strong{display:block;font-size:clamp(1.5rem,2.6vw,2rem);color:#fff;line-height:1.15}
+.metric span{font-size:.85rem;color:#b8c7f2}
+
+/* filter + table */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;box-shadow:var(--shadow);
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:0;padding:.62rem .9rem;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:.94rem;color:var(--ink);background:#fbfcff;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.5rem .95rem;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:all .2s ease;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-count{font-size:.86rem;color:var(--ink-3);margin:0 0 1rem}
+.panel-list{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+.panel-card{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-3);
+  border-radius:14px;padding:1.15rem 1.2rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.panel-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.panel-card h3{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:1.02rem}
+.pill{font-size:.72rem;font-weight:800;padding:.16rem .55rem;border-radius:999px;background:#eaf0ff;color:var(--brand-2);white-space:nowrap}
+.pill.ok{background:#e3f7f4;color:#0a7f78}
+.pill.warn{background:#fff3df;color:#a26600}
+.panel-card p{margin:.5rem 0 .9rem;color:var(--ink-2);font-size:.93rem}
+.panel-card footer{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--ink-3)}
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.3rem .7rem;cursor:pointer;
+  font-family:inherit;font-size:.82rem;color:var(--ink-2);transition:all .2s ease;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.like-btn[data-liked="true"]{background:#eaf0ff;border-color:var(--brand-3);color:var(--brand-2)}
+.fav-btn[data-fav="true"]{background:#fff3df;border-color:#ffb020;color:#a26600}
+
+/* steps */
+.steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.1rem;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;
+  display:grid;place-items:center;font-size:.85rem;font-weight:800;box-shadow:0 6px 14px rgba(29,92,255,.3);
+}
+.step h3{margin-top:.6rem;font-size:1rem}
+.step p{margin:0;color:var(--ink-2);font-size:.9rem}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:56rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 1.1rem;box-shadow:var(--shadow);
+  transition:border-color .2s ease;
+}
+details[open]{border-color:#c7d5ff}
+summary{
+  cursor:pointer;list-style:none;padding:1rem 0;font-weight:700;font-size:1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink);
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brand);font-weight:800;font-size:1.05rem;transition:transform .2s ease}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 1rem;color:var(--ink-2);font-size:.94rem}
+
+/* cta */
+.cta-box{
+  background:linear-gradient(135deg,#eaf0ff,#e3f7f4);
+  border:1px solid #cfe0ff;border-radius:22px;padding:clamp(1.6rem,3vw,2.6rem);
+  display:grid;grid-template-columns:1.3fr auto;gap:1.4rem;align-items:center;
+}
+.cta-box h2{margin-top:0}
+.cta-box p{color:var(--ink-2);margin:.2rem 0 0}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* footer */
+.site-footer{background:#0d1a3a;color:#b9c6e8;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#b9c6e8;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:.7rem}
+.footer-logo .logo-mark{box-shadow:none}
+.site-footer p{font-size:.9rem;color:#9fb0d8;margin:.4rem 0 0}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#8b9cc6;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.15rem;border-radius:12px;
+  font-size:.88rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  color:var(--brand);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:150;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-lg);
+    display:none;
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.15rem;padding:.7rem 1.2rem 1.1rem}
+  .site-nav a{padding:.65rem .6rem}
+  .nav-cta{text-align:center;margin-top:.4rem}
+  .grid-3,.panel-list{grid-template-columns:1fr}
+  .band .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .cta-box{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .badge-float{left:auto;right:10px;bottom:64px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="51轻质量 首页">
+      <span class="logo-mark" aria-hidden="true">轻</span>
+      <span>51轻质量</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#metrics">质量度量</a></li>
+        <li><a href="#panels">质量面板</a></li>
+        <li><a href="#process">落地流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#contact">申请体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>轻量级研发质量平台</span>
+        <h1>51轻质量，让团队的每一次交付<em>轻而可靠</em></h1>
+        <p class="lead">51轻质量面向敏捷研发与持续交付场景，以轻量接入、实时度量和可视化预警为核心，帮助测试、开发与项目经理在同一套质量面板上达成共识，把质量风险拦在上线之前。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">免费体验 51轻质量</a>
+          <a class="btn btn-ghost" href="#features">查看核心能力</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3 分钟</strong><span>平均接入耗时</span></div>
+          <div><strong>秒级</strong><span>质量数据刷新</span></div>
+          <div><strong>128 项</strong><span>内置质量指标</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=70" alt="研发团队正在查看 51轻质量 平台的交付质量看板" width="1000" height="750" loading="eager">
+        <figcaption>51轻质量 质量看板：缺陷趋势、用例通过率与构建稳定性实时联动展示。</figcaption>
+        <div class="badge-float"><b>●</b> 实时质量评分 <b>92.4</b></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">Core Capability</span>
+        <h2>51轻质量 的轻量哲学：少配置，多洞察</h2>
+        <p>很多团队并不缺少工具，而是缺少一个能把分散信号聚合起来的轻质量中枢。51轻质量以插件化方式连接代码仓库、流水线与测试系统，让质量状态自动流转。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">接</div>
+          <h3>轻量接入引擎</h3>
+          <p>无需改造现有研发流程，通过仓库 Webhook 与流水线插件即可完成 51轻质量 的数据接入，支持主流持续集成平台。</p>
+          <small>典型接入：配置文件 + 一枚访问令牌</small>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">测</div>
+          <h3>多维质量度量</h3>
+          <p>从代码规范、单元测试覆盖、接口稳定性到线上缺陷回归，51轻质量 用统一口径输出可比较的质量分，避免各团队各说各话。</p>
+          <small>覆盖 128 项指标与 9 类权重模板</small>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">警</div>
+          <h3>交付风险预警</h3>
+          <p>当质量分低于阈值或缺陷密度异常上升时，51轻质量 会向负责人推送预警，并给出降级、延期或加固测试的建议。</p>
+          <small>支持企业微信、钉钉与邮件通道</small>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">链</div>
+          <h3>需求到缺陷全链路</h3>
+          <p>需求、用例、缺陷、发布单在 51轻质量 中形成可追溯链路，回溯问题时可一键定位引入版本与责任模块。</p>
+          <small>链路视图支持按迭代与分支对比</small>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">看</div>
+          <h3>开箱即用的看板</h3>
+          <p>内置迭代质量、发布质量与团队健康三类看板，管理者无需二次开发即可获得可读的质量视图。</p>
+          <small>看板卡片支持自由拖拽与订阅</small>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">协</div>
+          <h3>轻协作与轻审批</h3>
+          <p>质量门禁以轻量审批的方式介入发布流程，既不阻塞正常迭代，又能确保关键风险被显性确认。</p>
+          <small>审批留痕，可导出复盘报告</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <div class="container">
+      <div class="band reveal">
+        <div class="section-head" style="margin-bottom:.4rem">
+          <span class="tag" style="color:#8fb0ff">Quality Metrics</span>
+          <h2>用可量化的质量指标驱动交付决策</h2>
+          <p>51轻质量 认为，质量不是口号，而是一组可被持续观察的数字。平台把研发过程中的关键信号沉淀为稳定指标，让复盘有据可依。</p>
+        </div>
+        <div class="grid-4">
+          <div class="metric"><strong>92.4</strong><span>平均质量健康分</span></div>
+          <div class="metric"><strong>61%</strong><span>上线前缺陷拦截率</span></div>
+          <div class="metric"><strong>4.2h</strong><span>缺陷平均响应时长</span></div>
+          <div class="metric"><strong>78%</strong><span>核心模块用例覆盖</span></div>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:1.4rem">
+        <article class="card reveal">
+          <h3>缺陷密度趋势</h3>
+          <p>按模块、迭代与版本持续追踪缺陷密度，51轻质量 自动标记连续两轮上升的模块，提示测试资源前置。</p>
+        </article>
+        <article class="card reveal">
+          <h3>用例有效性分析</h3>
+          <p>结合执行历史统计用例的发现能力，筛出长期零缺陷产出的冗余用例，帮助测试团队持续精简回归集合。</p>
+        </article>
+        <article class="card reveal">
+          <h3>发布稳定性评估</h3>
+          <p>把构建成功率、回滚次数与线上告警纳入同一评分模型，让“是否可以发”这个判断有清晰依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="panels">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">Quality Panels</span>
+        <h2>轻质量面板：按场景挑选你的关注点</h2>
+        <p>不同角色关心的质量信号并不相同。通过下方筛选，快速查看 51轻质量 为各类研发场景准备的面板样例。</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <label for="panelSearch" style="position:absolute;left:-9999px">搜索质量面板</label>
+        <input id="panelSearch" type="search" placeholder="搜索面板名称或关键词，例如：缺陷、发布、测试">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="dev" aria-pressed="false">研发</button>
+        <button class="chip" type="button" data-filter="test" aria-pressed="false">测试</button>
+        <button class="chip" type="button" data-filter="release" aria-pressed="false">发布</button>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite">共 6 个面板</p>
+
+      <div class="panel-list" id="panelList">
+        <article class="panel-card reveal" data-cat="dev" data-keywords="代码 提交 扫描 规范">
+          <h3>代码质量门禁面板 <span class="pill ok">稳定</span></h3>
+          <p>聚合静态扫描、复杂度与重复度数据，在合入前给出 51轻质量 质量准入建议，减少低级问题流入主干。</p>
+          <footer>
+            <button class="like-btn" type="button" data-liked="false">👍 点赞 <span class="count">28</span></button>
+            <button class="fav-btn" type="button" data-fav="false">☆ 收藏</button>
+          </footer>
+        </article>
+        <article class="panel-card reveal" data-cat="test" data-keywords="用例 覆盖 回归 自动化">
+          <h3>回归用例健康面板 <span class="pill warn">需关注</span></h3>
+          <p>展示回归集合的通过率、失效率与有效用例占比，51轻质量 会提示需要优先修复的脆弱脚本。</p>
+          <footer>
+            <button class="like-btn" type="button" data-liked="false">👍 点赞 <span class="count">41</span></button>
+            <button class="fav-btn" type="button" data-fav="false">☆ 收藏</button>
+          </footer>
+        </article>
+        <article class="panel-card reveal" data-cat="release" data-keywords="发布 门禁 审批 回滚">
+          <h3>发布质量审批面板 <span class="pill ok">稳定</span></h3>
+          <p>把发布单与质量分绑定，发布前自动校验遗留缺陷等级，51轻质量 给出可否进入生产环节的明确结论。</p>
+          <footer>
+            <button class="like-btn" type="button" data-liked="false">👍 点赞 <span class="count">35</span></button>
+            <button class="fav-btn" type="button" data-fav="false">☆ 收藏</button>
+          </footer>
+        </article>
+        <article class="panel-card reveal" data-cat="dev" data-keywords="缺陷 分配 响应 定位">
+          <h3>缺陷流转效率面板 <span class="pill warn">需关注</span></h3>
+          <p>统计缺陷从提出到修复的耗时分布，识别长期挂起的问题单，51轻质量 支持按责任人批量提醒。</p>
+          <footer>
+            <button class="like-btn" type="button" data-liked="false">👍 点赞 <span class="count">19</span></button>
+            <button class="fav-btn" type="button" data-fav="false">☆ 收藏</button>
+          </footer>
+        </article>
+        <article class="panel-card reveal" data-cat="test" data-keywords="接口 稳定性 监控 契约">
+          <h3>接口稳定性面板 <span class="pill ok">稳定</span></h3>
+          <p>跟踪核心接口的错误率与响应波动，51轻质量 结合契约校验提前暴露前后端不一致的问题。</p>
+          <footer>
+            <button class="like-btn" type="button" data-liked="false">👍 点赞 <span class="count">26</span></button>
+            <button class="fav-btn" type="button" data-fav="false">☆ 收藏</button>
+          </footer>
+        </article>
+        <article class="panel-card reveal" data-cat="release" data-keywords="线上 回归 告警 复盘">
+          <h3>线上质量复盘面板 <span class="pill warn">需关注</span></h3>
+          <p>汇总灰度与全量阶段的线上告警、回滚与用户反馈，51轻质量 自动生成可分享的复盘结论清单。</p>
+          <footer>
+            <button class="like-btn" type="button" data-liked="false">👍 点赞 <span class="count">33</span></button>
+            <button class="fav-btn" type="button" data-fav="false">☆ 收藏</button>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">How It Works</span>
+        <h2>四步走完 51轻质量 的落地路径</h2>
+        <p>从接入到形成质量习惯，通常只需要一个迭代周期。51轻质量 不要求团队一次性改变协作方式，而是从最关键的一两条链路开始。</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <h3>连接数据源</h3>
+          <p>绑定代码仓库、流水线与测试平台，51轻质量 自动识别项目结构与分支策略。</p>
+        </article>
+        <article class="step reveal">
+          <h3>选择指标包</h3>
+          <p>根据团队成熟度选择轻质量指标包，基础版强调缺陷与构建，进阶版加入覆盖与效率。</p>
+        </article>
+        <article class="step reveal">
+          <h3>设定质量门禁</h3>
+          <p>为关键分支配置阈值与审批规则，让 51轻质量 在合入和发布前自动执行校验。</p>
+        </article>
+        <article class="step reveal">
+          <h3>复盘与优化</h3>
+          <p>每个迭代结束查看质量面板，对持续走低的模块安排专项改进，形成闭环。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">FAQ</span>
+        <h2>关于 51轻质量 的常见问题</h2>
+        <p>以下是团队在选型与试用阶段最常问到的问题，点击可展开查看详细说明。</p>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>51轻质量 会不会拖慢现有流水线？</summary>
+          <p>51轻质量 采用异步采集与增量解析方式，质量数据在流水线执行后回传，不阻塞构建本身。常规项目接入后单次构建的额外耗时可控制在秒级，且可通过采样频率调节进一步降低开销。</p>
+        </details>
+        <details class="reveal">
+          <summary>小团队是否需要这么多质量指标？</summary>
+          <p>不需要。51轻质量 默认只开启缺陷密度、构建成功率与用例通过率三项基础指标，其余指标按需启用。平台的设计原则是让质量信号保持轻量，指标数量以团队能持续关注的规模为准。</p>
+        </details>
+        <details class="reveal">
+          <summary>质量面板的数据从哪里来？</summary>
+          <p>数据主要来自代码仓库提交记录、持续集成流水线结果、测试执行报告与缺陷管理系统。51轻质量 通过标准插件与开放接口采集，若团队使用自研工具，也可通过通用上报接口写入。</p>
+        </details>
+        <details class="reveal">
+          <summary>质量门禁会强制阻断发布吗？</summary>
+          <p>默认情况下 51轻质量 以提示与审批两种模式工作。团队可以按项目风险等级选择：高风险项目启用强制门禁，常规项目使用提示模式，由负责人确认后放行并留下记录。</p>
+        </details>
+        <details class="reveal">
+          <summary>如何衡量 51轻质量 带来的实际收益？</summary>
+          <p>建议关注三个对比值：上线前缺陷拦截率、缺陷平均响应时长与发布回滚次数。多数团队在持续使用两到三个迭代后，能够观察到拦截率提升与响应时长下降的趋势。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div>
+          <span class="tag" style="color:var(--brand);font-weight:800;font-size:.8rem;letter-spacing:1.5px">GET STARTED</span>
+          <h2>现在开始体验 51轻质量</h2>
+          <p>提交联系方式，我们会寄送一份针对你项目规模的质量指标建议清单，并安排一次线上演示。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="ctaBtn">申请体验</button>
+          <button class="btn btn-ghost" type="button" id="copyBtn">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">轻</span>51轻质量</div>
+        <p>轻量级研发质量管理平台，帮助团队用更少的流程成本获得更清晰的交付质量视图。</p>
+      </div>
+      <div>
+        <h3>产品</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#metrics">质量度量</a></li>
+          <li><a href="#panels">质量面板</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>实践</h3>
+        <ul>
+          <li><a href="#process">落地流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">申请体验</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#contact">方案咨询</a></li>
+          <li><a href="#contact">接入指导</a></li>
+          <li><a href="#contact">培训支持</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51轻质量 版权所有</span>
+      <span>轻量接入 · 实时度量 · 持续交付质量</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"51轻质量",
+  "alternateName":"51轻质量 轻量级质量管理平台",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Web",
+  "description":"51轻质量是面向研发团队的轻量级软件质量平台，提供实时质量监控、自动化度量、缺陷跟踪与交付预警。",
+  "url":"https://www.51lightquality.example/",
+  "inLanguage":"zh-CN",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"免费体验"},
+  "publisher":{"@type":"Organization","name":"51轻质量"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"51轻质量",
+  "url":"https://www.51lightquality.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.51lightquality.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!open));
+    siteNav.classList.toggle('open', !open);
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  /* 面板筛选与搜索 */
+  var searchInput = document.getElementById('panelSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#panelList .panel-card'));
+  var resultCount = document.getElementById('resultCount');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kw = card.getAttribute('data-keywords') || '';
+      var text = (card.textContent + ' ' + kw).toLowerCase();
+      var matchCat = activeCat === 'all' || cat === activeCat;
+      var matchText = q === '' || text.indexOf(q) !== -1;
+      var show = matchCat && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = '共 ' + visible + ' 个面板';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeCat = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+      applyFilter();
+    });
+  });
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 120);
+  });
+
+  /* 点赞与收藏状态 */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var favBtn = card.querySelector('.fav-btn');
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var liked = likeBtn.getAttribute('data-liked') === 'true';
+        var countEl = likeBtn.querySelector('.count');
+        var n = parseInt(countEl.textContent, 10);
+        likeBtn.setAttribute('data-liked', String(!liked));
+        countEl.textContent = String(liked ? n - 1 : n + 1);
+        toast(liked ? '已取消点赞' : '已为这个质量面板点赞');
+      });
+    }
+    if(favBtn){
+      favBtn.addEventListener('click', function(){
+        var fav = favBtn.getAttribute('data-fav') === 'true';
+        favBtn.setAttribute('data-fav', String(!fav));
+        favBtn.textContent = fav ? '☆ 收藏' : '★ 已收藏';
+        toast(fav ? '已取消收藏' : '已收藏，可在面板列表中快速回看');
+      });
+    }
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        toast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 申请体验 */
+  document.getElementById('ctaBtn').addEventListener('click', function(){
+    toast('申请已记录，我们会在一个工作日内联系你');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动显隐 */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
